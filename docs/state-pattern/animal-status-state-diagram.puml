@@ -1,0 +1,39 @@
+@startuml
+title Cykl życia statusu zwierzęcia (Animal)
+hide empty description
+
+[*] --> Admitted : AddAnimal / status = Admitted
+Admitted --> Quarantined : StartQuarantine
+
+Admitted --> AvailableForAdoption : MarkAvailableForAdoption
+
+Quarantined --> AvailableForAdoption : MarkAvailableForAdoption
+
+AvailableForAdoption --> Quarantined : StartQuarantine
+AvailableForAdoption --> AdoptionInProgress : StartAdoption\n/ zwierzę znika z katalogu dla innych
+
+AdoptionInProgress --> AvailableForAdoption : RevertToAvailableForAdoption\n/ wniosek odrzucony
+AdoptionInProgress --> Adopted : RegisterHandover\n/ znika z katalogu
+
+Admitted --> Deceased : MarkAsDeceased
+Quarantined --> Deceased : MarkAsDeceased
+AvailableForAdoption --> Deceased : MarkAsDeceased
+AdoptionInProgress --> Deceased : MarkAsDeceased
+
+Adopted --> [*]
+Deceased --> [*]
+
+note bottom of Deceased
+  Stany końcowe: każda operacja
+  zwraca TransitionResult.Failure
+  (RejectTransition z klasy bazowej).
+end note
+
+note as N1
+  Każde udane przejście:
+  ChangeStatus -> Animal.SetStatus(newStatus, author)
+  + nowy StatusHistoryEntry (status, data, autor)
+  Nieudane przejście nie zmienia stanu.
+end note
+@enduml
+
