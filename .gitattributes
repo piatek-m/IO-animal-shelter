@@ -1,0 +1,7 @@
+* text=auto
+*.sh	text eol=lf
+*.bat	text eol=crl
+*.png	binary
+*.cs	diff=csharp
+docs/*	linguist-documentation
+
