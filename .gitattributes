@@ -1,7 +1,15 @@
+# Normalize to LF
 * text=auto
+# Use LF for bash files
 *.sh	text eol=lf
-*.bat	text eol=crl
+# Use CRLF for batch files
+*.bat	text eol=crlf
+
+# Don't diff as text
 *.png	binary
+# Format .cs diffs as C# text
 *.cs	diff=csharp
+
+# GitHub: don't count docs/ in language stats
 docs/*	linguist-documentation
 
