@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\AnimalShelter.Domain\AnimalShelter.Domain.csproj" />
+    <ProjectReference Include="..\Shelter.Domain\Shelter.Domain.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

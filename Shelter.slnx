@@ -1,6 +1,6 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/AnimalShelter.Demo/AnimalShelter.Demo.csproj" />
-    <Project Path="src/AnimalShelter.Domain/AnimalShelter.Domain.csproj" />
+    <Project Path="src/Shelter.Demo/Shelter.Demo.csproj" />
+    <Project Path="src/Shelter.Domain/Shelter.Domain.csproj" />
   </Folder>
 </Solution>
