@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Shelter.Demo/Shelter.Demo.csproj" />
+    <Project Path="src/Shelter.Domain/Shelter.Domain.csproj" />
+  </Folder>
+</Solution>
