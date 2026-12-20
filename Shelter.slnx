@@ -3,4 +3,7 @@
     <Project Path="src/Shelter.Demo/Shelter.Demo.csproj" />
     <Project Path="src/Shelter.Domain/Shelter.Domain.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Shelter.Domain.Tests/Shelter.Domain.Tests.csproj" />
+  </Folder>
 </Solution>
