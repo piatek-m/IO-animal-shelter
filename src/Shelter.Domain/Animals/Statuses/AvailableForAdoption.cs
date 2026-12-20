@@ -1,6 +1,5 @@
 namespace Shelter.Domain.Animals.Statuses;
 
-#pragma warning restore format
 public class AvailableForAdoption : AnimalStatus
 {
     public override string GetName() => "AvailableForAdoption";
