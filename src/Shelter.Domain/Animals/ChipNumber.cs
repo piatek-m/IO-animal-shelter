@@ -21,7 +21,13 @@ public class ChipNumber
     /// <returns> <see langword="true"/> if the chip number was created; otherwise, <see langoword="false"/>. </returns>
     public static bool TryCreate(string? input, out ChipNumber? chipNumber)
     {
-        chipNumber = null;
-        return false;
+        if (input.Length != 15)
+        {
+            chipNumber = null;
+            return false;
+        }
+
+        chipNumber = new ChipNumber(input);
+        return true;
     }
 }
