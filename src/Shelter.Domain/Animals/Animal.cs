@@ -37,19 +37,22 @@ public class Animal
 
     public TransitionResult RevertToAvailableForAdoption(string author) => status.RevertToAvailableForAdoption(this, author);
 
+    public TransitionResult RejectAdoption(string author, string reason) => status.RejectAdoption(this, author, reason);
+
     public TransitionResult RegisterHandover(string author) => status.RegisterHandover(this, author);
 
     public TransitionResult MarkAsDeceased(string author) => status.MarkAsDeceased(this, author);
 
     // MemberNotNull attribute so that IDE doesn't consider 'status' as null in the constructor.
     [MemberNotNull(nameof(status))]
-    internal void SetStatus(AnimalStatus newStatus, string author)
+    internal void SetStatus(AnimalStatus newStatus, string author, string? reason = null)
     {
         status = newStatus;
         statusHistory.Add(new StatusHistoryEntry(
             newStatus.GetName(),
             DateTimeOffset.Now,
-            author));
+            author,
+            reason));
     }
 
     public string GetStatusName() => status.GetName();

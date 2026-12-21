@@ -16,6 +16,9 @@ public abstract class AnimalStatus
     public virtual TransitionResult RevertToAvailableForAdoption(Animal animal, string author)
         => RejectTransition(animal, "AvailableForAdoption");
 
+    public virtual TransitionResult RejectAdoption(Animal animal, string author, string reason)
+        => RejectTransition(animal, "AvailableForAdoption");
+
     public virtual TransitionResult RegisterHandover(Animal animal, string author)
         => RejectTransition(animal, "Adopted");
 
