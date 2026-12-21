@@ -14,9 +14,7 @@ public class AdoptionInProgress : AnimalStatus
             return TransitionResult.Failure("Odrzucenie wniosku adopcyjnego wymaga uzasadnienia.");
         }
 
-        var newStatus = new AvailableForAdoption();
-        animal.SetStatus(newStatus, author, reason);
-        return TransitionResult.Success($"Zmieniono status na: {newStatus.GetName()}.");
+        return ChangeStatus(animal, new AvailableForAdoption(), author, reason);
     }
 
     public override TransitionResult RegisterHandover(Animal animal, string author)

@@ -36,9 +36,9 @@ public abstract class AnimalStatus
         return ChangeStatus(animal, new AvailableForAdoption(), author);
     }
 
-    protected TransitionResult ChangeStatus(Animal animal, AnimalStatus newStatus, string author)
+    protected TransitionResult ChangeStatus(Animal animal, AnimalStatus newStatus, string author, string? reason = null)
     {
-        animal.SetStatus(newStatus, author);
+        animal.SetStatus(newStatus, author, reason);
         return TransitionResult.Success($"Zmieniono status na: {newStatus.GetName()}.");
     }
 
