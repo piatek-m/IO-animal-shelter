@@ -18,7 +18,6 @@ public class ChipNumberTests
         Assert.Equal(input, chipNumber?.Value);
     }
 
-
     [Theory]
     [InlineData("12345678901234")]      // 14 digits
     [InlineData("1234567890123456")]    // 16 digits
@@ -31,5 +30,21 @@ public class ChipNumberTests
 
         // Assert
         Assert.False(success);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("abcdefghijklmno")]     // all letters
+    [InlineData("12345678901234a")]     // one letter
+    public void TryCreate_InvalidContent_IsRejected(string? input)
+    {
+        // Arrange: input data in InlineData
+
+        // Act
+        var success = ChipNumber.TryCreate(input, out var chipNumber);
+
+        // Assert
+        Assert.False(success);
+        Assert.Null(chipNumber);
     }
 }
