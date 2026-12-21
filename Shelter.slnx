@@ -1,6 +1,8 @@
 <Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/Shelter.Demo/Shelter.Demo.csproj" />
+  </Folder>
   <Folder Name="/src/">
-    <Project Path="src/Shelter.Demo/Shelter.Demo.csproj" />
     <Project Path="src/Shelter.Domain/Shelter.Domain.csproj" />
   </Folder>
 </Solution>
