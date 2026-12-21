@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Shelter.Domain.Animals;
 
 /// <summary>
@@ -21,7 +23,12 @@ public class ChipNumber
     /// <returns> <see langword="true"/> if the chip number was created; otherwise, <see langoword="false"/>. </returns>
     public static bool TryCreate(string? input, out ChipNumber? chipNumber)
     {
-        if (input.Length != 15)
+        if (input is null)
+        {
+            chipNumber = null;
+            return false;
+        }
+        if (input.Length != 15 || !input.All(char.IsAsciiDigit))
         {
             chipNumber = null;
             return false;
