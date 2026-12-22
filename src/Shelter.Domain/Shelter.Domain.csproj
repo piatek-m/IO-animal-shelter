@@ -5,6 +5,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-  </PropertyGroup>
+    <DefaultDocumentationFolder>../../docs/api</DefaultDocumentationFolder>
+    <DefaultDocumentationAssemblyPageName>README</DefaultDocumentationAssemblyPageName>
+    <DefaultDocumentationGeneratedPages>Namespaces,Types</DefaultDocumentationGeneratedPages>
+    <DisableDefaultDocumentation Condition="'$(GenerateApiDocs)' != 'true'">true</DisableDefaultDocumentation>
+</PropertyGroup>
+
+<ItemGroup>
+  <PackageReference Include="DefaultDocumentation" Version="1.2.6" PrivateAssets="all" />
+</ItemGroup>
 
 </Project>
