@@ -4,7 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Shelter.Domain.Animals;
 
 /// <summary>
-/// Identification number of an animal's microchipp (US-12).
+/// Identification number of an animal's microchip (US-12).
 /// </summary>
 public class ChipNumber
 {
